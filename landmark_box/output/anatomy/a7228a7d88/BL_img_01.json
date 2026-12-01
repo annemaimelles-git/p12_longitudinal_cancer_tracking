@@ -1,0 +1,74 @@
+{
+ "patient": "a7228a7d88",
+ "scan": "BL_img_01",
+ "geometry": {
+  "size": [
+   512,
+   512,
+   42
+  ],
+  "spacing": [
+   0.4297,
+   0.4297,
+   4.0001
+  ],
+  "z_range_mm": [
+   -154.6,
+   9.4
+  ],
+  "length_z_mm": 168.0
+ },
+ "seconds": 46.5,
+ "n_present": 4,
+ "n_usable": 2,
+ "structures": {
+  "vertebrae_C1": {
+   "label": 50,
+   "voxels": 7126,
+   "volume_ml": 5.26,
+   "centre_mm": [
+    -9.06,
+    -168.14,
+    -150.73
+   ],
+   "touches_edge": true,
+   "usable": false
+  },
+  "spinal_cord": {
+   "label": 79,
+   "voxels": 8415,
+   "volume_ml": 6.21,
+   "centre_mm": [
+    -5.72,
+    -171.91,
+    -147.44
+   ],
+   "touches_edge": true,
+   "usable": false
+  },
+  "brain": {
+   "label": 90,
+   "voxels": 1558447,
+   "volume_ml": 1150.99,
+   "centre_mm": [
+    -5.61,
+    -201.54,
+    -69.37
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "skull": {
+   "label": 91,
+   "voxels": 807085,
+   "volume_ml": 596.07,
+   "centre_mm": [
+    -5.29,
+    -199.25,
+    -69.27
+   ],
+   "touches_edge": false,
+   "usable": true
+  }
+ }
+}

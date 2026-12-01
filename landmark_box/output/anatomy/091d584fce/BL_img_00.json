@@ -1,0 +1,1418 @@
+{
+ "patient": "091d584fce",
+ "scan": "BL_img_00",
+ "geometry": {
+  "size": [
+   512,
+   512,
+   243
+  ],
+  "spacing": [
+   0.8672,
+   0.8672,
+   3.0
+  ],
+  "z_range_mm": [
+   718.3,
+   1444.3
+  ],
+  "length_z_mm": 729.0
+ },
+ "seconds": 114.7,
+ "n_present": 116,
+ "n_usable": 108,
+ "structures": {
+  "spleen": {
+   "label": 1,
+   "voxels": 126705,
+   "volume_ml": 285.85,
+   "centre_mm": [
+    99.75,
+    -129.56,
+    1055.13
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "kidney_right": {
+   "label": 2,
+   "voxels": 70974,
+   "volume_ml": 160.12,
+   "centre_mm": [
+    -54.1,
+    -119.52,
+    982.04
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "kidney_left": {
+   "label": 3,
+   "voxels": 62825,
+   "volume_ml": 141.74,
+   "centre_mm": [
+    88.47,
+    -122.22,
+    996.25
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "gallbladder": {
+   "label": 4,
+   "voxels": 9669,
+   "volume_ml": 21.81,
+   "centre_mm": [
+    -78.86,
+    -195.11,
+    1008.72
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "liver": {
+   "label": 5,
+   "voxels": 680134,
+   "volume_ml": 1534.41,
+   "centre_mm": [
+    -57.93,
+    -170.66,
+    1050.63
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "stomach": {
+   "label": 6,
+   "voxels": 203355,
+   "volume_ml": 458.78,
+   "centre_mm": [
+    39.77,
+    -206.99,
+    1049.03
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "pancreas": {
+   "label": 7,
+   "voxels": 27011,
+   "volume_ml": 60.94,
+   "centre_mm": [
+    18.28,
+    -183.46,
+    1016.83
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "adrenal_gland_right": {
+   "label": 8,
+   "voxels": 1036,
+   "volume_ml": 2.34,
+   "centre_mm": [
+    -18.18,
+    -136.36,
+    1043.12
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "adrenal_gland_left": {
+   "label": 9,
+   "voxels": 1303,
+   "volume_ml": 2.94,
+   "centre_mm": [
+    44.83,
+    -139.24,
+    1036.82
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "lung_upper_lobe_left": {
+   "label": 10,
+   "voxels": 435155,
+   "volume_ml": 981.73,
+   "centre_mm": [
+    66.83,
+    -158.04,
+    1231.35
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "lung_lower_lobe_left": {
+   "label": 11,
+   "voxels": 337217,
+   "volume_ml": 760.78,
+   "centre_mm": [
+    68.14,
+    -104.24,
+    1149.51
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "lung_upper_lobe_right": {
+   "label": 12,
+   "voxels": 395374,
+   "volume_ml": 891.98,
+   "centre_mm": [
+    -58.96,
+    -149.93,
+    1229.66
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "lung_middle_lobe_right": {
+   "label": 13,
+   "voxels": 160903,
+   "volume_ml": 363.0,
+   "centre_mm": [
+    -71.31,
+    -180.96,
+    1150.93
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "lung_lower_lobe_right": {
+   "label": 14,
+   "voxels": 333361,
+   "volume_ml": 752.08,
+   "centre_mm": [
+    -53.57,
+    -104.3,
+    1134.06
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "esophagus": {
+   "label": 15,
+   "voxels": 17546,
+   "volume_ml": 39.58,
+   "centre_mm": [
+    6.83,
+    -134.31,
+    1175.35
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "trachea": {
+   "label": 16,
+   "voxels": 12544,
+   "volume_ml": 28.3,
+   "centre_mm": [
+    -5.42,
+    -137.06,
+    1249.48
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "thyroid_gland": {
+   "label": 17,
+   "voxels": 5050,
+   "volume_ml": 11.39,
+   "centre_mm": [
+    -2.86,
+    -154.1,
+    1300.86
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "small_bowel": {
+   "label": 18,
+   "voxels": 440184,
+   "volume_ml": 993.07,
+   "centre_mm": [
+    25.66,
+    -215.54,
+    929.21
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "duodenum": {
+   "label": 19,
+   "voxels": 32479,
+   "volume_ml": 73.27,
+   "centre_mm": [
+    -13.94,
+    -174.32,
+    981.64
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "colon": {
+   "label": 20,
+   "voxels": 311068,
+   "volume_ml": 701.78,
+   "centre_mm": [
+    -10.72,
+    -205.27,
+    945.16
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "urinary_bladder": {
+   "label": 21,
+   "voxels": 196862,
+   "volume_ml": 444.13,
+   "centre_mm": [
+    10.92,
+    -190.81,
+    847.75
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "kidney_cyst_left": {
+   "label": 23,
+   "voxels": 233,
+   "volume_ml": 0.53,
+   "centre_mm": [
+    122.53,
+    -121.72,
+    985.98
+   ],
+   "touches_edge": false,
+   "usable": false
+  },
+  "kidney_cyst_right": {
+   "label": 24,
+   "voxels": 1153,
+   "volume_ml": 2.6,
+   "centre_mm": [
+    -56.26,
+    -109.69,
+    987.3
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "sacrum": {
+   "label": 25,
+   "voxels": 82840,
+   "volume_ml": 186.89,
+   "centre_mm": [
+    13.34,
+    -82.49,
+    876.42
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_S1": {
+   "label": 26,
+   "voxels": 19663,
+   "volume_ml": 44.36,
+   "centre_mm": [
+    13.74,
+    -104.5,
+    899.47
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_L5": {
+   "label": 27,
+   "voxels": 30971,
+   "volume_ml": 69.87,
+   "centre_mm": [
+    14.24,
+    -112.9,
+    922.12
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_L4": {
+   "label": 28,
+   "voxels": 30222,
+   "volume_ml": 68.18,
+   "centre_mm": [
+    17.75,
+    -114.92,
+    949.99
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_L3": {
+   "label": 29,
+   "voxels": 30754,
+   "volume_ml": 69.38,
+   "centre_mm": [
+    18.61,
+    -112.28,
+    980.87
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_L2": {
+   "label": 30,
+   "voxels": 27143,
+   "volume_ml": 61.24,
+   "centre_mm": [
+    14.9,
+    -106.81,
+    1011.77
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_L1": {
+   "label": 31,
+   "voxels": 24359,
+   "volume_ml": 54.95,
+   "centre_mm": [
+    9.63,
+    -98.22,
+    1040.28
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_T12": {
+   "label": 32,
+   "voxels": 20897,
+   "volume_ml": 47.14,
+   "centre_mm": [
+    6.59,
+    -90.63,
+    1068.77
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_T11": {
+   "label": 33,
+   "voxels": 18418,
+   "volume_ml": 41.55,
+   "centre_mm": [
+    5.8,
+    -85.56,
+    1095.08
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_T10": {
+   "label": 34,
+   "voxels": 17505,
+   "volume_ml": 39.49,
+   "centre_mm": [
+    4.3,
+    -82.8,
+    1120.3
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_T9": {
+   "label": 35,
+   "voxels": 14302,
+   "volume_ml": 32.27,
+   "centre_mm": [
+    2.47,
+    -78.02,
+    1144.74
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_T8": {
+   "label": 36,
+   "voxels": 13154,
+   "volume_ml": 29.68,
+   "centre_mm": [
+    -1.06,
+    -78.22,
+    1167.87
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_T7": {
+   "label": 37,
+   "voxels": 12042,
+   "volume_ml": 27.17,
+   "centre_mm": [
+    -3.31,
+    -79.19,
+    1191.32
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_T6": {
+   "label": 38,
+   "voxels": 10706,
+   "volume_ml": 24.15,
+   "centre_mm": [
+    -2.68,
+    -81.86,
+    1213.53
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_T5": {
+   "label": 39,
+   "voxels": 9631,
+   "volume_ml": 21.73,
+   "centre_mm": [
+    0.45,
+    -86.78,
+    1235.18
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_T4": {
+   "label": 40,
+   "voxels": 8549,
+   "volume_ml": 19.29,
+   "centre_mm": [
+    3.26,
+    -93.22,
+    1255.15
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_T3": {
+   "label": 41,
+   "voxels": 7834,
+   "volume_ml": 17.67,
+   "centre_mm": [
+    3.87,
+    -98.49,
+    1273.49
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_T2": {
+   "label": 42,
+   "voxels": 8446,
+   "volume_ml": 19.05,
+   "centre_mm": [
+    2.75,
+    -103.76,
+    1291.93
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_T1": {
+   "label": 43,
+   "voxels": 8523,
+   "volume_ml": 19.23,
+   "centre_mm": [
+    0.91,
+    -107.36,
+    1310.27
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_C7": {
+   "label": 44,
+   "voxels": 6813,
+   "volume_ml": 15.37,
+   "centre_mm": [
+    -1.28,
+    -112.46,
+    1326.46
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_C6": {
+   "label": 45,
+   "voxels": 5670,
+   "volume_ml": 12.79,
+   "centre_mm": [
+    -2.29,
+    -119.68,
+    1340.64
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_C5": {
+   "label": 46,
+   "voxels": 4813,
+   "volume_ml": 10.86,
+   "centre_mm": [
+    -4.55,
+    -126.28,
+    1352.9
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_C4": {
+   "label": 47,
+   "voxels": 4249,
+   "volume_ml": 9.59,
+   "centre_mm": [
+    -3.76,
+    -133.5,
+    1364.31
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_C3": {
+   "label": 48,
+   "voxels": 4349,
+   "volume_ml": 9.81,
+   "centre_mm": [
+    -4.55,
+    -138.25,
+    1376.89
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_C2": {
+   "label": 49,
+   "voxels": 6127,
+   "volume_ml": 13.82,
+   "centre_mm": [
+    -6.02,
+    -144.73,
+    1391.36
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "vertebrae_C1": {
+   "label": 50,
+   "voxels": 3641,
+   "volume_ml": 8.21,
+   "centre_mm": [
+    -7.39,
+    -153.27,
+    1403.11
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "heart": {
+   "label": 51,
+   "voxels": 289546,
+   "volume_ml": 653.23,
+   "centre_mm": [
+    19.38,
+    -177.47,
+    1155.01
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "aorta": {
+   "label": 52,
+   "voxels": 96803,
+   "volume_ml": 218.39,
+   "centre_mm": [
+    13.89,
+    -141.81,
+    1162.49
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "pulmonary_vein": {
+   "label": 53,
+   "voxels": 10463,
+   "volume_ml": 23.6,
+   "centre_mm": [
+    -1.12,
+    -136.62,
+    1182.09
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "brachiocephalic_trunk": {
+   "label": 54,
+   "voxels": 1386,
+   "volume_ml": 3.13,
+   "centre_mm": [
+    -15.16,
+    -166.66,
+    1261.55
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "subclavian_artery_right": {
+   "label": 55,
+   "voxels": 3257,
+   "volume_ml": 7.35,
+   "centre_mm": [
+    -42.81,
+    -136.27,
+    1288.93
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "subclavian_artery_left": {
+   "label": 56,
+   "voxels": 3420,
+   "volume_ml": 7.72,
+   "centre_mm": [
+    33.28,
+    -141.15,
+    1292.18
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "common_carotid_artery_right": {
+   "label": 57,
+   "voxels": 1774,
+   "volume_ml": 4.0,
+   "centre_mm": [
+    -15.82,
+    -140.56,
+    1305.81
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "common_carotid_artery_left": {
+   "label": 58,
+   "voxels": 2931,
+   "volume_ml": 6.61,
+   "centre_mm": [
+    9.49,
+    -150.26,
+    1298.08
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "brachiocephalic_vein_left": {
+   "label": 59,
+   "voxels": 5757,
+   "volume_ml": 12.99,
+   "centre_mm": [
+    -2.26,
+    -167.42,
+    1275.4
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "brachiocephalic_vein_right": {
+   "label": 60,
+   "voxels": 4214,
+   "volume_ml": 9.51,
+   "centre_mm": [
+    -31.7,
+    -155.73,
+    1273.42
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "atrial_appendage_left": {
+   "label": 61,
+   "voxels": 3508,
+   "volume_ml": 7.91,
+   "centre_mm": [
+    33.62,
+    -157.15,
+    1191.6
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "superior_vena_cava": {
+   "label": 62,
+   "voxels": 14602,
+   "volume_ml": 32.94,
+   "centre_mm": [
+    -30.43,
+    -161.45,
+    1220.38
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "inferior_vena_cava": {
+   "label": 63,
+   "voxels": 37716,
+   "volume_ml": 85.09,
+   "centre_mm": [
+    -9.88,
+    -158.9,
+    1046.26
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "portal_vein_and_splenic_vein": {
+   "label": 64,
+   "voxels": 11522,
+   "volume_ml": 25.99,
+   "centre_mm": [
+    -9.09,
+    -178.86,
+    1034.77
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "iliac_artery_left": {
+   "label": 65,
+   "voxels": 8447,
+   "volume_ml": 19.06,
+   "centre_mm": [
+    54.1,
+    -173.87,
+    889.08
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "iliac_artery_right": {
+   "label": 66,
+   "voxels": 7630,
+   "volume_ml": 17.21,
+   "centre_mm": [
+    -26.18,
+    -169.5,
+    882.08
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "iliac_vena_left": {
+   "label": 67,
+   "voxels": 10984,
+   "volume_ml": 24.78,
+   "centre_mm": [
+    51.49,
+    -163.98,
+    872.57
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "iliac_vena_right": {
+   "label": 68,
+   "voxels": 8585,
+   "volume_ml": 19.37,
+   "centre_mm": [
+    -27.59,
+    -163.69,
+    871.64
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "humerus_left": {
+   "label": 69,
+   "voxels": 40532,
+   "volume_ml": 91.44,
+   "centre_mm": [
+    140.45,
+    -148.89,
+    1353.46
+   ],
+   "touches_edge": true,
+   "usable": false
+  },
+  "humerus_right": {
+   "label": 70,
+   "voxels": 32562,
+   "volume_ml": 73.46,
+   "centre_mm": [
+    -143.16,
+    -117.04,
+    1311.85
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "scapula_left": {
+   "label": 71,
+   "voxels": 35116,
+   "volume_ml": 79.22,
+   "centre_mm": [
+    110.67,
+    -93.63,
+    1275.6
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "scapula_right": {
+   "label": 72,
+   "voxels": 35078,
+   "volume_ml": 79.14,
+   "centre_mm": [
+    -101.42,
+    -80.12,
+    1262.32
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "clavicula_left": {
+   "label": 73,
+   "voxels": 8822,
+   "volume_ml": 19.9,
+   "centre_mm": [
+    59.66,
+    -136.23,
+    1321.2
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "clavicula_right": {
+   "label": 74,
+   "voxels": 9692,
+   "volume_ml": 21.87,
+   "centre_mm": [
+    -62.84,
+    -128.56,
+    1311.81
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "femur_left": {
+   "label": 75,
+   "voxels": 74704,
+   "volume_ml": 168.54,
+   "centre_mm": [
+    127.74,
+    -159.5,
+    791.09
+   ],
+   "touches_edge": true,
+   "usable": false
+  },
+  "femur_right": {
+   "label": 76,
+   "voxels": 74188,
+   "volume_ml": 167.37,
+   "centre_mm": [
+    -93.62,
+    -135.45,
+    784.25
+   ],
+   "touches_edge": true,
+   "usable": false
+  },
+  "hip_left": {
+   "label": 77,
+   "voxels": 168262,
+   "volume_ml": 379.61,
+   "centre_mm": [
+    85.27,
+    -138.5,
+    857.52
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "hip_right": {
+   "label": 78,
+   "voxels": 160014,
+   "volume_ml": 361.0,
+   "centre_mm": [
+    -59.21,
+    -126.22,
+    854.53
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "spinal_cord": {
+   "label": 79,
+   "voxels": 43009,
+   "volume_ml": 97.03,
+   "centre_mm": [
+    5.45,
+    -93.46,
+    1153.82
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "gluteus_maximus_left": {
+   "label": 80,
+   "voxels": 266620,
+   "volume_ml": 601.51,
+   "centre_mm": [
+    110.64,
+    -93.8,
+    808.25
+   ],
+   "touches_edge": true,
+   "usable": false
+  },
+  "gluteus_maximus_right": {
+   "label": 81,
+   "voxels": 247264,
+   "volume_ml": 557.84,
+   "centre_mm": [
+    -64.9,
+    -76.54,
+    800.7
+   ],
+   "touches_edge": true,
+   "usable": false
+  },
+  "gluteus_medius_left": {
+   "label": 82,
+   "voxels": 106406,
+   "volume_ml": 240.06,
+   "centre_mm": [
+    134.51,
+    -135.98,
+    883.85
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "gluteus_medius_right": {
+   "label": 83,
+   "voxels": 114716,
+   "volume_ml": 258.8,
+   "centre_mm": [
+    -111.74,
+    -115.55,
+    869.96
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "gluteus_minimus_left": {
+   "label": 84,
+   "voxels": 21626,
+   "volume_ml": 48.79,
+   "centre_mm": [
+    127.77,
+    -165.6,
+    860.56
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "gluteus_minimus_right": {
+   "label": 85,
+   "voxels": 22940,
+   "volume_ml": 51.75,
+   "centre_mm": [
+    -104.62,
+    -143.49,
+    851.11
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "autochthon_left": {
+   "label": 86,
+   "voxels": 170618,
+   "volume_ml": 384.92,
+   "centre_mm": [
+    41.21,
+    -62.4,
+    1057.98
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "autochthon_right": {
+   "label": 87,
+   "voxels": 158992,
+   "volume_ml": 358.69,
+   "centre_mm": [
+    -18.07,
+    -61.13,
+    1058.79
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "iliopsoas_left": {
+   "label": 88,
+   "voxels": 78879,
+   "volume_ml": 177.95,
+   "centre_mm": [
+    84.59,
+    -159.63,
+    893.16
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "iliopsoas_right": {
+   "label": 89,
+   "voxels": 77790,
+   "volume_ml": 175.5,
+   "centre_mm": [
+    -57.05,
+    -149.28,
+    883.51
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "brain": {
+   "label": 90,
+   "voxels": 66906,
+   "volume_ml": 150.94,
+   "centre_mm": [
+    -26.76,
+    -159.89,
+    1434.89
+   ],
+   "touches_edge": true,
+   "usable": false
+  },
+  "skull": {
+   "label": 91,
+   "voxels": 77790,
+   "volume_ml": 175.5,
+   "centre_mm": [
+    -16.38,
+    -173.42,
+    1418.55
+   ],
+   "touches_edge": true,
+   "usable": false
+  },
+  "rib_left_1": {
+   "label": 92,
+   "voxels": 3028,
+   "volume_ml": 6.83,
+   "centre_mm": [
+    52.32,
+    -141.37,
+    1304.09
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "rib_left_2": {
+   "label": 93,
+   "voxels": 3454,
+   "volume_ml": 7.79,
+   "centre_mm": [
+    71.27,
+    -123.93,
+    1293.52
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "rib_left_3": {
+   "label": 94,
+   "voxels": 4441,
+   "volume_ml": 10.02,
+   "centre_mm": [
+    84.02,
+    -131.22,
+    1272.54
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "rib_left_4": {
+   "label": 95,
+   "voxels": 5274,
+   "volume_ml": 11.9,
+   "centre_mm": [
+    93.11,
+    -131.85,
+    1250.86
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "rib_left_5": {
+   "label": 96,
+   "voxels": 5664,
+   "volume_ml": 12.78,
+   "centre_mm": [
+    94.0,
+    -134.13,
+    1226.54
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "rib_left_6": {
+   "label": 97,
+   "voxels": 7683,
+   "volume_ml": 17.33,
+   "centre_mm": [
+    96.13,
+    -141.58,
+    1195.12
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "rib_left_7": {
+   "label": 98,
+   "voxels": 7578,
+   "volume_ml": 17.1,
+   "centre_mm": [
+    97.21,
+    -130.77,
+    1172.28
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "rib_left_8": {
+   "label": 99,
+   "voxels": 6096,
+   "volume_ml": 13.75,
+   "centre_mm": [
+    98.16,
+    -116.72,
+    1150.86
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "rib_left_9": {
+   "label": 100,
+   "voxels": 5509,
+   "volume_ml": 12.43,
+   "centre_mm": [
+    100.55,
+    -103.36,
+    1129.77
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "rib_left_10": {
+   "label": 101,
+   "voxels": 4088,
+   "volume_ml": 9.22,
+   "centre_mm": [
+    97.57,
+    -89.19,
+    1104.27
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "rib_left_11": {
+   "label": 102,
+   "voxels": 2914,
+   "volume_ml": 6.57,
+   "centre_mm": [
+    97.25,
+    -81.97,
+    1068.38
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "rib_left_12": {
+   "label": 103,
+   "voxels": 1215,
+   "volume_ml": 2.74,
+   "centre_mm": [
+    71.82,
+    -73.23,
+    1049.02
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "rib_right_1": {
+   "label": 104,
+   "voxels": 2664,
+   "volume_ml": 6.01,
+   "centre_mm": [
+    -53.77,
+    -128.69,
+    1297.75
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "rib_right_2": {
+   "label": 105,
+   "voxels": 3626,
+   "volume_ml": 8.18,
+   "centre_mm": [
+    -68.99,
+    -124.74,
+    1282.99
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "rib_right_3": {
+   "label": 106,
+   "voxels": 4206,
+   "volume_ml": 9.49,
+   "centre_mm": [
+    -78.41,
+    -128.92,
+    1264.13
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "rib_right_4": {
+   "label": 107,
+   "voxels": 5496,
+   "volume_ml": 12.4,
+   "centre_mm": [
+    -84.94,
+    -134.56,
+    1243.5
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "rib_right_5": {
+   "label": 108,
+   "voxels": 6125,
+   "volume_ml": 13.82,
+   "centre_mm": [
+    -85.85,
+    -138.26,
+    1221.03
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "rib_right_6": {
+   "label": 109,
+   "voxels": 7713,
+   "volume_ml": 17.4,
+   "centre_mm": [
+    -88.0,
+    -134.27,
+    1197.36
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "rib_right_7": {
+   "label": 110,
+   "voxels": 7469,
+   "volume_ml": 16.85,
+   "centre_mm": [
+    -88.68,
+    -123.49,
+    1175.08
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "rib_right_8": {
+   "label": 111,
+   "voxels": 6616,
+   "volume_ml": 14.93,
+   "centre_mm": [
+    -88.98,
+    -111.65,
+    1151.54
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "rib_right_9": {
+   "label": 112,
+   "voxels": 5780,
+   "volume_ml": 13.04,
+   "centre_mm": [
+    -91.79,
+    -101.79,
+    1125.55
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "rib_right_10": {
+   "label": 113,
+   "voxels": 4459,
+   "volume_ml": 10.06,
+   "centre_mm": [
+    -88.14,
+    -88.26,
+    1101.01
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "rib_right_11": {
+   "label": 114,
+   "voxels": 2850,
+   "volume_ml": 6.43,
+   "centre_mm": [
+    -78.41,
+    -73.75,
+    1070.84
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "rib_right_12": {
+   "label": 115,
+   "voxels": 1040,
+   "volume_ml": 2.35,
+   "centre_mm": [
+    -47.46,
+    -64.53,
+    1041.82
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "sternum": {
+   "label": 116,
+   "voxels": 21004,
+   "volume_ml": 47.39,
+   "centre_mm": [
+    0.37,
+    -210.84,
+    1245.08
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "costal_cartilages": {
+   "label": 117,
+   "voxels": 48099,
+   "volume_ml": 108.51,
+   "centre_mm": [
+    3.96,
+    -234.1,
+    1164.97
+   ],
+   "touches_edge": false,
+   "usable": true
+  }
+ }
+}

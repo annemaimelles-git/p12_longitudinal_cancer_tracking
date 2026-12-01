@@ -1,0 +1,86 @@
+{
+ "patient": "6cdd60ea00",
+ "scan": "FU_img_00",
+ "geometry": {
+  "size": [
+   512,
+   512,
+   141
+  ],
+  "spacing": [
+   0.8242,
+   0.8242,
+   3.0
+  ],
+  "z_range_mm": [
+   -1193.9,
+   -773.9
+  ],
+  "length_z_mm": 423.0
+ },
+ "seconds": 76.0,
+ "n_present": 5,
+ "n_usable": 1,
+ "structures": {
+  "scapula_left": {
+   "label": 71,
+   "voxels": 2314,
+   "volume_ml": 4.72,
+   "centre_mm": [
+    115.29,
+    -106.61,
+    -842.94
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "femur_left": {
+   "label": 75,
+   "voxels": 9400,
+   "volume_ml": 19.16,
+   "centre_mm": [
+    70.12,
+    -126.9,
+    -776.46
+   ],
+   "touches_edge": true,
+   "usable": false
+  },
+  "femur_right": {
+   "label": 76,
+   "voxels": 18787,
+   "volume_ml": 38.29,
+   "centre_mm": [
+    -72.47,
+    -123.18,
+    -801.94
+   ],
+   "touches_edge": true,
+   "usable": false
+  },
+  "hip_left": {
+   "label": 77,
+   "voxels": 206,
+   "volume_ml": 0.42,
+   "centre_mm": [
+    84.98,
+    -150.42,
+    -847.15
+   ],
+   "touches_edge": false,
+   "usable": false
+  },
+  "gluteus_maximus_right": {
+   "label": 81,
+   "voxels": 1493,
+   "volume_ml": 3.04,
+   "centre_mm": [
+    -42.61,
+    -83.99,
+    -818.94
+   ],
+   "touches_edge": true,
+   "usable": false
+  }
+ }
+}
