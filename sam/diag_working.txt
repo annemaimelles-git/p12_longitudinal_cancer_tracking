@@ -1,0 +1,67 @@
+/gpfs/helios/home/melles/.conda/envs/sam/lib/python3.9/site-packages/torch/utils/cpp_extension.py:23: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import packaging  # type: ignore[attr-defined]
+2026-11-26 11:28:15,062 - mmdet - INFO - load model from: torchvision://resnet18
+2026-11-26 11:28:15,276 - mmdet - WARNING - Module not exist in the state_dict_r2d: layer1.0.downsample.0
+2026-11-26 11:28:15,276 - mmdet - WARNING - Module not exist in the state_dict_r2d: layer1.0.downsample.1
+2026-11-26 11:28:15,373 - mmdet - INFO - These parameters in the 2d checkpoint are not loaded: {'fc.bias', 'fc.weight'}
+BL on disk   size=(512, 512, 275)  spacing=(0.955, 0.955, 3.0)
+FU on disk   size=(512, 512, 284)  spacing=(0.93, 0.93, 3.0)
+load checkpoint from torchvision path: torchvision://resnet18
+load checkpoint from local path: checkpoints/SAMv2_iter_20000.pth
+
+after read_image:
+  im1["shape"] (1, 512, 512, 275)   norm_info_1 [0.4775 0.4775 1.5   ]
+  im2["shape"] (1, 512, 512, 284)   norm_info_2 [0.4648 0.4648 1.5   ]
+  im1['shape'] = torch.Size([1, 512, 512, 275])
+  im1['spacing'] = (0.955078125, 0.955078125, 3.0)
+  im1['affine'] = [[ -0.          -0.95507812  -0.          90.02246094]
+ [ -0.95507812  -0.          -0.         249.02246094]
+ [  0.           0.           3.         393.        ]
+ [  0.           0.           0.           1.        ]]
+  im1['affine_resampled'] = [[  0.  -2.   0.  89.]
+ [ -2.   0.   0. 248.]
+ [  0.   0.   2. 393.]
+ [  0.   0.   0.   1.]]
+  emb1: list of 5 ->
+      [0] (1, 128, 206, 122, 122)
+      [1] (1, 128, 103, 16, 16)
+      [2] (1, 128, 206, 122, 122)
+      [3] (1, 1, 412, 244, 244)
+      [4] <class 'str'>
+  emb2: list of 5 ->
+      [0] (1, 128, 213, 119, 119)
+      [1] (1, 128, 107, 15, 15)
+      [2] (1, 128, 213, 119, 119)
+      [3] (1, 1, 426, 238, 238)
+      [4] <class 'str'>
+
+shape2 passed to matcher = (284, 512, 512)
+
+lesion              cog_bl (x,y,z)             * norm_info_1   status
+------------------------------------------------------------------------------
+1              [354.6 268.4 193.9]       [169.3 128.2 290.9]   OUT OF RANGE 128>122,169>122,291>122,291>206
+4              [223.9 221.8 210.2]       [106.9 105.9 315.3]   OUT OF RANGE 315>122,315>206
+5              [341.1 282.  199.5]       [162.9 134.7 299.2]   OUT OF RANGE 135>122,163>122,299>122,299>206
+6                 [315. 348. 155.]       [150.4 166.2 232.6]   OUT OF RANGE 150>122,166>122,233>122,233>206
+8              [351.5 306.6 150.7]       [167.9 146.4 226. ]   OUT OF RANGE 146>122,168>122,226>122,226>206
+9              [164.3 315.4 150.9]       [ 78.5 150.6 226.4]   OUT OF RANGE 151>122,226>122,226>206
+10             [228.1 314.2 156.1]       [108.9 150.1 234.1]   OUT OF RANGE 150>122,234>122,234>206
+11             [159.1 295.2 190.8]       [ 76.  141.  286.1]   OUT OF RANGE 141>122,286>122,286>206
+12             [383.5 275.7 154.1]       [183.1 131.6 231.2]   OUT OF RANGE 132>122,183>122,231>122,231>206
+13             [385.5 288.3 157.7]       [184.1 137.7 236.5]   OUT OF RANGE 138>122,184>122,237>122,237>206
+14             [193.3 300.8 164.4]       [ 92.3 143.7 246.7]   OUT OF RANGE 144>122,247>122,247>206
+15             [154.  293.3 190.1]       [ 73.5 140.1 285.2]   OUT OF RANGE 140>122,285>122,285>206
+16             [193.  239.1 198.5]       [ 92.1 114.2 297.8]   OUT OF RANGE 298>122,298>206
+
+embedding trailing dims: (206, 122, 122)
+
+What to compare:
+  * the 'after read_image' shape against the on-disk size. If read_image is
+    cropping (background removal) rather than only resampling, then the CSV's
+    voxel indices no longer address the same voxels and every coordinate needs
+    the crop offset applied -- which would make the surviving matches for this
+    patient wrong too, not just the 15 that errored.
+  * norm_info against spacing/2.0. If it is not simply spacing/2, the scaling
+    is doing something else and the query point must be built differently.
+Run this on 2ba100d604 as well: that patient works, so the difference between
+the two outputs is the bug.

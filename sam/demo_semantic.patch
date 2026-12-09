@@ -1,0 +1,15 @@
+diff --git a/tools/demo_semantic.py b/tools/demo_semantic.py
+index 2a5cfa6..748cb9b 100644
+--- a/tools/demo_semantic.py
++++ b/tools/demo_semantic.py
+@@ -15,8 +15,8 @@ config_file = 'configs/samv2/samv2_NIHLN.py'
+ checkpoint_file = 'checkpoints/SAMv2_iter_20000.pth'
+ 
+ # assume all input image are in torchio "LPS+" direction which equal to "RAI" orientation in ITK-Snap.
+-im1_file = 'data/raw_data/NIH_lymph_node/ABD_LYMPH_001.nii.gz'
+-im2_file = 'data/raw_data/NIH_lymph_node/ABD_LYMPH_002.nii.gz'
++im1_file = '/gpfs/helios/home/melles/ML_project/work/data/Longitudinal_CT/inputsTr/2ba100d604_BL_img_00.nii.gz'
++im2_file = '/gpfs/helios/home/melles/ML_project/work/data/Longitudinal_CT/inputsTr/2ba100d604_FU_img_00.nii.gz'
+ 
+ 
+ def main():

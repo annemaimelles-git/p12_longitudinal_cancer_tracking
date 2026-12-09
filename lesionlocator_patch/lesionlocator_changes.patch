@@ -1,0 +1,65 @@
+diff --git a/lesionlocator/inference/lesionlocator_segment_and_track.py b/lesionlocator/inference/lesionlocator_segment_and_track.py
+index eb85d46..ce8e14b 100644
+--- a/lesionlocator/inference/lesionlocator_segment_and_track.py
++++ b/lesionlocator/inference/lesionlocator_segment_and_track.py
+@@ -130,7 +130,7 @@ class LesionLocatorSegTracker(object):
+                 prediction /= len(self.list_of_parameters)
+ 
+         export_prediction_from_logits(prediction, properties, self.configuration_manager, self.plans_manager, self.dataset_json,
+-                        output_filename_truncated, False)
++                        output_filename_truncated, os.environ.get("LL_SAVE_PROBS") == "1")
+         return output_filename_truncated
+ 
+ 
+diff --git a/lesionlocator/modules/tracknet.py b/lesionlocator/modules/tracknet.py
+index 401a9f8..9e54cc8 100644
+--- a/lesionlocator/modules/tracknet.py
++++ b/lesionlocator/modules/tracknet.py
+@@ -1,3 +1,4 @@
++import os
+ import torch
+ from torch import nn
+ from torch.nn import functional as F
+@@ -135,7 +136,7 @@ class TrackNet(nn.Module):
+             pad_y_max = self.unet_patch_size[1] - bb_input[0,0].shape[1] - pad_y_min
+             pad_z_min = (self.unet_patch_size[2] - bb_input[0,0].shape[2]) // 2
+             pad_z_max = self.unet_patch_size[2] - bb_input[0,0].shape[2] - pad_z_min
+-            bb_input = F.pad(bb_input, (0, 0, 0, 0, pad_x_min, pad_x_max, pad_y_min, pad_y_max, pad_z_min, pad_z_max), mode='constant', value=0)
++            bb_input = F.pad(bb_input, (pad_z_min, pad_z_max, pad_y_min, pad_y_max, pad_x_min, pad_x_max), mode='constant', value=0)
+             return bb_input, True, (pad_x_min, pad_x_max, pad_y_min, pad_y_max, pad_z_min, pad_z_max)
+         return bb_input, False, None
+     
+@@ -153,7 +154,7 @@ class TrackNet(nn.Module):
+         """
+         if pad:
+             pad_x_min, pad_x_max, pad_y_min, pad_y_max, pad_z_min, pad_z_max = pad_values
+-            output = F.pad(output, (0, 0, 0, 0, -pad_x_min, -pad_x_max, -pad_y_min, -pad_y_max, -pad_z_min, -pad_z_max), mode='constant', value=0)
++            output = F.pad(output, (-pad_z_min, -pad_z_max, -pad_y_min, -pad_y_max, -pad_x_min, -pad_x_max), mode='constant', value=0)
+         return output
+     
+ 
+@@ -206,6 +207,9 @@ class TrackNet(nn.Module):
+         
+         warped_prompt = F.interpolate(warped_prompt, size=x1.size()[2:], mode='nearest-exact')
+ 
++        if os.environ.get("LL_DEBUG") == "1":
++            print(f"[LL_DEBUG] x0 {tuple(x0.shape)} x1 {tuple(x1.shape)} prompt {int((prompt > 0).sum())} "
++                  f"prompt@175 {int((prompt_resampled > 0).sum())} warped {int((warped_prompt > 0).sum())}", flush=True)
+         # Patch around the warped segmentation
+         slicers = self.get_patch_around_mask(warped_prompt, is_inference)
+ 
+@@ -219,9 +223,14 @@ class TrackNet(nn.Module):
+         # Run the UNet
+         output = self.unet(bb_input)
+ 
++        if os.environ.get("LL_DEBUG") == "1":
++            print(f"[LL_DEBUG] unet input {tuple(bb_input.shape)} max lesion prob {torch.softmax(output.float(), 1)[:, 1].max().item():.3f}", flush=True)
+         # Revert padding if necessary
+         output = self.undo_pad(output, pad, pad_properties)
+ 
++        if os.environ.get("LL_DEBUG") == "1":
++            pr = torch.softmax(output.float(), 1)[:, 1]
++            print(f"[LL_DEBUG] after undo_pad {tuple(output.shape)} max prob {pr.max().item():.3f} voxels>0.5 {int((pr > 0.5).sum())}", flush=True)
+         if is_inference: # expects batch size of 1
+             assert len(slicers) == 1, "Batch size must be 1 for inference"
+ 
