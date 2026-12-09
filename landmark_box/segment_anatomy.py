@@ -16,10 +16,12 @@ every scan that already has its .json.
 Why drop structures at the top/bottom edge: if the scan cuts a structure off, its centre is the
 centre of the part we can see, not of the whole structure, so it would give a wrong shift.
 
-Only train + val patients are processed. Test patients are refused.
+By default only train + val patients are processed. Test patients only with --splits test
+(the final test run, asked for on 2026-12-09); the settings are never tuned on them.
 
 Usage:
   python segment_anatomy.py --task-index 3          # patient number 3 of the train+val list (Slurm array)
+  python segment_anatomy.py --splits test --task-index 3   # patient number 3 of the test list
   python segment_anatomy.py --pids 006f52e910       # specific patients
   python segment_anatomy.py --list                  # print the patient list with its index
 """
@@ -35,13 +37,12 @@ import numpy as np
 import SimpleITK as sitk
 
 MIN_VOXELS = 500          # smaller structures are kept in the json but marked not usable
-SPLITS = ("train", "val") # never "test"
 
 
-def patient_list(data):
-    """train patients first, then val patients, in the order of data_split.json."""
+def patient_list(data, splits):
+    """Patients of the given splits, in this order and in the order of data_split.json."""
     split = json.load(open(os.path.join(data, "data_split.json")))
-    return [(pid, s) for s in SPLITS for pid in split[s]], set(split["test"])
+    return [(pid, s) for s in splits for pid in split[s]], set(split["test"])
 
 
 def scans_of(data, pid):
@@ -130,9 +131,11 @@ def main():
     ap.add_argument("--pids", nargs="*", help="patient ids to process")
     ap.add_argument("--list", action="store_true", help="print the patient list and stop")
     ap.add_argument("--device", default="gpu")
+    ap.add_argument("--splits", nargs="+", default=["train", "val"], choices=["train", "val", "test"],
+                    help="which patients (default train val; test only when asked for explicitly)")
     args = ap.parse_args()
 
-    patients, test_ids = patient_list(args.data)
+    patients, test_ids = patient_list(args.data, args.splits)
     if args.list:
         for i, (pid, s) in enumerate(patients):
             print(i, pid, s)
@@ -144,8 +147,8 @@ def main():
     else:
         pids = args.pids or []
     for pid in pids:
-        if pid in test_ids:
-            sys.exit(f"{pid} is a TEST patient: refused.")
+        if pid in test_ids and "test" not in args.splits:
+            sys.exit(f"{pid} is a TEST patient: refused (add --splits test).")
 
     from totalsegmentator.map_to_binary import class_map
     label_names = class_map["total"]                         # {label value: structure name}

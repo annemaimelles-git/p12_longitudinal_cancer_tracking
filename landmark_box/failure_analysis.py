@@ -25,6 +25,8 @@ Likely cause = the FIRST rule that applies, in this order:
                      (soft tissue, limbs, breathing, growth)
 
 Usage:  python failure_analysis.py [--figures N] [--split train|val]
+        python failure_analysis.py --split test --out <results>/test [--figures 1]
+            (test lives in its own folder, made by landmark_estimate.py and box_coverage.py --apply)
         (all figures take a while: run it as a Slurm CPU job, see segment_anatomy.sh for the pattern)
 """
 import argparse
@@ -105,7 +107,7 @@ def main():
     ap.add_argument("--out", default=os.path.expanduser("~/ML_project/work_v02/results/landmark_box"))
     ap.add_argument("--figures", type=int, default=None, help="draw only the N largest errors (default: all)")
     ap.add_argument("--only", nargs="+", default=None, metavar="PID:LESION", help="draw only these failures")
-    ap.add_argument("--split", choices=["train", "val"], default="train",
+    ap.add_argument("--split", choices=["train", "val", "test"], default="train",
                     help="which patients to analyse (default train; val is held out for the final check)")
     args = ap.parse_args()
     out = Path(args.out)
@@ -114,8 +116,9 @@ def main():
     df = df[df.split == args.split].reset_index(drop=True)
     if len(df) == 0:
         raise SystemExit(f"No {args.split} lesions in lesions_eval.csv (for val: run Steps 2 and 3 with val first).")
-    # everything goes into failures/ (val into val/failures/, so val results never overwrite train ones)
-    res = (out if args.split == "train" else out / "val") / "failures"
+    # everything goes into failures/ (val into val/failures/, so val results never overwrite train ones;
+    # test has its own --out folder, so its failures/ is already separate)
+    res = (out / "val" if args.split == "val" else out) / "failures"
     res.mkdir(parents=True, exist_ok=True)
     # each lesion's own (adaptive) box from Step 3: corners box_lo_* / box_hi_*, and the rules that enlarged it
     lo = df[["box_lo_x", "box_lo_y", "box_lo_z"]].to_numpy(float)

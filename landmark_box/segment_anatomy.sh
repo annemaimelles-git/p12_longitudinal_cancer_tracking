@@ -4,6 +4,7 @@
 #
 #   test run, first 10 training patients:   sbatch --array=0-9 segment_anatomy.sh
 #   all train + val patients (270):         sbatch --array=0-269%1 segment_anatomy.sh
+#   the 30 test patients:                    sbatch --array=0-29%1 segment_anatomy.sh --splits test
 #   (%1 = one task at a time, i.e. one A100; raise it if more GPUs may be used)
 #
 #SBATCH --job-name=totalseg
@@ -19,4 +20,4 @@ source activate totalseg
 
 cd "$HOME/ML_project/work_v02/landmark_box"
 echo "task $SLURM_ARRAY_TASK_ID on $(hostname), $(nvidia-smi --query-gpu=name,driver_version --format=csv,noheader)"
-python segment_anatomy.py --task-index "$SLURM_ARRAY_TASK_ID"
+python segment_anatomy.py --task-index "$SLURM_ARRAY_TASK_ID" "$@"

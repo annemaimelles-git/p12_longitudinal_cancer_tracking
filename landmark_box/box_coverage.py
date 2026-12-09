@@ -28,6 +28,10 @@ Outputs (in --out), no per-lesion figures:
                        (rule_A, rule_B, rule_S, rule_C) and whether the true centre is inside
 
 Usage:  python box_coverage.py [--target 99]
+        python box_coverage.py --apply <results>/test
+            final TEST check: the settings in <out>/box_choice.csv (chosen on train) applied unchanged to
+            <results>/test/lesions.csv; writes lesions_eval.csv, box_choice.csv (copy) and test_coverage.csv there.
+            No search, nothing is chosen on test.
 """
 import argparse
 import base64
@@ -267,14 +271,53 @@ def steps_table(best_variant, chosen):
 
 
 # ---------------------------------------------------------------------------
+# Final test check: the train settings, unchanged
+# ---------------------------------------------------------------------------
+def apply_chosen(out, folder):
+    settings = pd.read_csv(out / "box_choice.csv").set_index("setting")["value"]
+    num = lambda k: None if pd.isna(settings[k]) else float(settings[k])
+    chosen = dict(base=num("base"), A=str(settings["A"]) == "True", s_mm=num("s_mm"), s_half=num("s_half"),
+                  c_mm=num("c_mm"), c_half=num("c_half"), b_mm=num("b_mm"))
+    variant = settings["variant"]
+    lesions = pd.read_csv(folder / "lesions.csv")
+    d = lesions[lesions["cog_fu_x"].notna()].reset_index(drop=True)
+    L = Lesions(d, lesions, variant)
+    lo, hi, used = make_boxes(L, chosen)
+    cov, n_out, vol, over, inside = score(L, lo, hi)
+    e = d.copy()
+    for c in ("err", "dx", "dy", "dz", "x", "y", "z", "used", "volratio", "spread"):
+        e[f"landmark_{c}"] = e[f"{variant}_{c}"]
+    e["landmark_variant"] = variant
+    for k, a in enumerate("xyz"):
+        e[f"box_lo_{a}"], e[f"box_hi_{a}"] = lo[:, k], hi[:, k]
+    for r in RULES:
+        e[f"rule_{r}"] = used[r]
+    e["inside_box"] = inside
+    e.to_csv(folder / "lesions_eval.csv", index=False)
+    settings.reset_index().to_csv(folder / "box_choice.csv", index=False)   # Step 4 reads it from here
+    split = "/".join(sorted(d.split.unique()))
+    report = pd.DataFrame([{"patients": split, "lesions": len(d), "patients (n)": d.patient.nunique(),
+                            "inside (%)": cov, "outside": n_out, "mean volume (cm³)": vol,
+                            "over LesionLocator patch": over, "no estimate": int(np.isnan(L.est).any(axis=1).sum()),
+                            "median error (mm)": e.landmark_err.median(), "mean error (mm)": e.landmark_err.mean(),
+                            **{f"rule {r}: boxes enlarged": int(used[r].sum()) for r in RULES}}])
+    report.to_csv(folder / f"{split}_coverage.csv", index=False)
+    print(f"variant {variant}; settings from train, unchanged: {describe(chosen)}")
+    print(report.round(2).T.to_string(header=False))
+
+
+# ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default=os.path.expanduser("~/ML_project/work_v02/results/landmark_box"))
     ap.add_argument("--target", type=float, default=99.0, help="coverage the box must reach on TRAIN (%)")
+    ap.add_argument("--apply", metavar="FOLDER", help="only apply the chosen settings to FOLDER/lesions.csv (test)")
     args = ap.parse_args()
     out = Path(args.out)
+    if args.apply:
+        return apply_chosen(out, Path(args.apply))
 
     lesions = pd.read_csv(out / "lesions.csv")
     truth_rows = lesions[lesions["cog_fu_x"].notna()]

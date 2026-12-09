@@ -41,6 +41,7 @@ re-run after every change without segmenting again.
 Usage:
   python landmark_estimate.py                       # TRAIN only (default), writes results/landmark_box/lesions.csv
   python landmark_estimate.py --splits train val    # later: also the held-out VAL patients
+  python landmark_estimate.py --splits test --out <results>/test   # final TEST run, in its own folder
 """
 import argparse
 import csv
@@ -134,9 +135,11 @@ def main():
     ap.add_argument("--data", default=os.path.expanduser("~/ML_project/work_v02/data/Longitudinal_CT"))
     ap.add_argument("--anatomy", default=os.path.expanduser("~/ML_project/work_v02/results/landmark_box/anatomy"))
     ap.add_argument("--out", default=os.path.expanduser("~/ML_project/work_v02/results/landmark_box"))
-    ap.add_argument("--splits", nargs="+", default=["train"], choices=["train", "val"],
-                    help="which patients (default: train only; val is kept for the final check; never test)")
+    ap.add_argument("--splits", nargs="+", default=["train"], choices=["train", "val", "test"],
+                    help="which patients (default: train only; test only into its own --out folder)")
     args = ap.parse_args()
+    if "test" in args.splits and (len(args.splits) > 1 or Path(args.out).name != "test"):
+        raise SystemExit("test patients go alone into their own folder: --splits test --out <results>/test")
 
     split = json.load(open(os.path.join(args.data, "data_split.json")))
     inputs = os.path.join(args.data, "inputsTr")
@@ -144,7 +147,7 @@ def main():
 
     for split_name in args.splits:
         for pid in split[split_name]:
-            assert pid not in split["test"]
+            assert split_name == "test" or pid not in split["test"]
             with open(os.path.join(inputs, f"{pid}.csv"), newline="") as f:
                 lesions = list(csv.DictReader(f))
             bl_masks, bl_segs = {}, {}                     # read each mask / label map once per patient
