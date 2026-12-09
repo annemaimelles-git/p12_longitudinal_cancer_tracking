@@ -24,7 +24,7 @@ Outputs (in --out), no per-lesion figures:
   box_selection.html   ONE self-contained page: steps and methods, rules, search, validation check
   box_choice.csv       the chosen settings (read by Step 4)
   lesions_eval.csv     lesions with a follow-up centre (train + val) with the chosen landmark columns
-                       (landmark_*), their box (box_lo_x .. box_hi_z), which rules enlarged it
+                       (landmark_*), their box (box_lo_x .. box_hi_z, centre box_centre_x/y/z), which rules enlarged it
                        (rule_A, rule_B, rule_S, rule_C) and whether the true centre is inside
 
 Usage:  python box_coverage.py [--target 99]
@@ -270,6 +270,23 @@ def steps_table(best_variant, chosen):
     return f"<table class='steps'><thead><tr><th>Step</th><th></th><th>Method</th><th>Status</th></tr></thead><tbody>{body}</tbody></table>"
 
 
+def eval_rows(d, variant, lo, hi, used, inside):
+    """The lesions with the chosen landmark columns, their box (corners and centre, FU world mm),
+    the rules that enlarged it and whether the true centre is inside."""
+    e = d.copy()
+    for c in ("err", "dx", "dy", "dz", "x", "y", "z", "used", "volratio", "spread"):
+        e[f"landmark_{c}"] = e[f"{variant}_{c}"]
+    e["landmark_variant"] = variant
+    for k, a in enumerate("xyz"):
+        e[f"box_lo_{a}"], e[f"box_hi_{a}"] = lo[:, k], hi[:, k]
+    for k, a in enumerate("xyz"):          # box centre: the estimate, unless rule B stretched the box
+        e[f"box_centre_{a}"] = (lo[:, k] + hi[:, k]) / 2
+    for r in RULES:
+        e[f"rule_{r}"] = used[r]
+    e["inside_box"] = inside
+    return e
+
+
 # ---------------------------------------------------------------------------
 # Final test check: the train settings, unchanged
 # ---------------------------------------------------------------------------
@@ -284,15 +301,7 @@ def apply_chosen(out, folder):
     L = Lesions(d, lesions, variant)
     lo, hi, used = make_boxes(L, chosen)
     cov, n_out, vol, over, inside = score(L, lo, hi)
-    e = d.copy()
-    for c in ("err", "dx", "dy", "dz", "x", "y", "z", "used", "volratio", "spread"):
-        e[f"landmark_{c}"] = e[f"{variant}_{c}"]
-    e["landmark_variant"] = variant
-    for k, a in enumerate("xyz"):
-        e[f"box_lo_{a}"], e[f"box_hi_{a}"] = lo[:, k], hi[:, k]
-    for r in RULES:
-        e[f"rule_{r}"] = used[r]
-    e["inside_box"] = inside
+    e = eval_rows(d, variant, lo, hi, used, inside)
     e.to_csv(folder / "lesions_eval.csv", index=False)
     settings.reset_index().to_csv(folder / "box_choice.csv", index=False)   # Step 4 reads it from here
     split = "/".join(sorted(d.split.unique()))
@@ -361,16 +370,7 @@ def main():
         report.append({"patients": split, "lesions": len(d), "inside (%)": cov, "outside": n_out,
                        "mean volume (cm³)": vol, "over LesionLocator patch": over,
                        f"fixed {cube_best.half:.0f} mm: inside (%)": cb[0], f"fixed {cube_best.half:.0f} mm: volume (cm³)": cb[2]})
-        e = d.copy()
-        for c in ("err", "dx", "dy", "dz", "x", "y", "z", "used", "volratio", "spread"):
-            e[f"landmark_{c}"] = e[f"{variant}_{c}"]
-        e["landmark_variant"] = variant
-        for k, a in enumerate("xyz"):
-            e[f"box_lo_{a}"], e[f"box_hi_{a}"] = lo[:, k], hi[:, k]
-        for r in RULES:
-            e[f"rule_{r}"] = used[r]
-        e["inside_box"] = inside
-        eval_parts.append(e)
+        eval_parts.append(eval_rows(d, variant, lo, hi, used, inside))
     report = pd.DataFrame(report)
     pd.concat(eval_parts).to_csv(out / "lesions_eval.csv", index=False)
 
@@ -459,7 +459,8 @@ def main():
     ]
     subtitle = (f"Settings chosen on {len(train_df)} train lesions ({train_df.patient.nunique()} patients)"
                 + (f"; checked on {len(val_df)} validation lesions ({val_df.patient.nunique()} patients)" if len(val_df) else "")
-                + f". Test patients never used. Generated {date.today().isoformat()}.")
+                + f". Test patients were not used to choose anything (final test check: test/test_coverage.csv). "
+                + f"Generated {date.today().isoformat()}.")
     (out / "box_selection.html").write_text(page(sections, "The adaptive follow-up box", subtitle), encoding="utf-8")
     print(f"variant {variant}; chosen: {describe(chosen)}")
     print(report.round(2).to_string(index=False))

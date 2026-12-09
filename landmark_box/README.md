@@ -5,13 +5,14 @@ should be. The box is built from anatomy found by TotalSegmentator, not from `co
 used in practice. **The next step is yours:** feed this box to LesionLocator as an extra input instead of
 the whole FU scan, which means changing LesionLocator and perhaps retraining it.
 
-| | Train (227 patients) | Validation (28 patients) |
-|---|---|---|
-| Lesions whose true FU centre is inside the box | **99.1%** (2156 of 2176) | **99.0%** (206 of 208) |
-| Mean box volume | 1505 cm³ (about a 115 mm cube) | 1924 cm³ |
+| | Train (227 patients) | Validation (28 patients) | Test (29 patients) |
+|---|---|---|---|
+| Lesions whose true FU centre is inside the box | **99.1%** (2156 of 2176) | **99.0%** (206 of 208) | **98.3%** (283 of 288) |
+| Mean box volume | 1505 cm³ (about a 115 mm cube) | 1924 cm³ | 1523 cm³ |
 
-Test patients were never processed. The box settings were chosen on train only. Validation was used
-once, to check them.
+The box settings were chosen on train only. Validation was used once, to check them. Test was run once
+at the end (2026-12-09) with the same settings, unchanged. Its 5 misses are all merging lymph nodes of
+one patient (`bf97f24695`).
 
 The full method, the numbers and the failure analysis are in [DOCUMENTATION.md](DOCUMENTATION.md).
 Ideas that were tried and dropped are in [TRIED.md](TRIED.md).
@@ -23,8 +24,10 @@ Ideas that were tried and dropped are in [TRIED.md](TRIED.md).
 | Path | What it is |
 |---|---|
 | `output/lesions_eval.csv` | **The box for each lesion.** One row per lesion (train + val, 2384 rows). Start here. |
+| `output/test/lesions_eval.csv` | The same for the **test** patients (288 rows), boxes from the unchanged train settings |
+| `output/test/test_coverage.csv`, `output/test/failures/` | Test result in numbers, and the 5 test lesions outside their box (one figure) |
 | `output/box_choice.csv` | The chosen box settings (start size, rule thresholds) |
-| `output/anatomy/<patient>/<scan>.json` | TotalSegmentator result for each of the 606 BL/FU scans: centre (mm), volume and "usable" flag of each structure, plus the scan geometry |
+| `output/anatomy/<patient>/<scan>.json` | TotalSegmentator result for each of the 670 BL/FU scans (train, val and test): centre (mm), volume and "usable" flag of each structure, plus the scan geometry |
 | `output/lesions.csv` | Step 2 output: the landmark estimate of every lesion, all variants (k3, k5, k10, vert5) |
 | `output/box_selection.html` | One page showing how the box settings were chosen (open it in a browser) |
 | `output/failures/` | The 20 train lesions outside their box, with the likely cause |
@@ -47,8 +50,9 @@ DISAPPEARING lesions are not included.
 
 | Columns | Meaning | Use as model input? |
 |---|---|---|
-| `box_lo_x`, `box_hi_x`, `box_lo_y`, `box_hi_y`, `box_lo_z`, `box_hi_z` | **The box**, in FU world mm | **yes** |
-| `landmark_x`, `landmark_y`, `landmark_z` | Estimated lesion centre in FU (the box centre, before rule B stretches it), world mm | yes |
+| `box_centre_x`, `box_centre_y`, `box_centre_z` | **Centre of the box**, in FU world mm: (lo + hi) / 2 | **yes** |
+| `box_lo_x`, `box_hi_x`, `box_lo_y`, `box_hi_y`, `box_lo_z`, `box_hi_z` | **The box corners**, in FU world mm | **yes** |
+| `landmark_x`, `landmark_y`, `landmark_z` | Estimated lesion centre in FU, world mm. Equal to the box centre unless rule B stretched the box (436 train/val, 69 test lesions) | yes |
 | `landmark_spread` | How much the 5 landmarks disagree (mm). High spread means a less reliable estimate | yes |
 | `landmark_used` | The 5 structures used, as `name:distance_mm;...` | yes |
 | `rule_A`, `rule_B`, `rule_S`, `rule_C` | Which rule enlarged this box (see below) | yes |
@@ -104,10 +108,10 @@ also crops the BL scan and mask and writes them with LesionLocator's file names.
   errors in earlier crop runs.
 - **Missed lesions are mostly merging lesions** (13 of the 20 on train). Their true FU centre is the centre
   of the merged mass, so a box around the lesion's own position misses it.
-- **3 train lesions have no estimate** (no structure found in both scans). They have no usable box.
-- **Test set:** no boxes yet. `segment_anatomy.py` refuses test patients on purpose (`SPLITS = ("train",
-  "val")`). When the model is final, add `"test"` there, run Steps 1–3 for test, and keep
-  `box_choice.csv` unchanged (do not re-tune on test).
+- **3 train lesions have no estimate** (no structure found in both scans). They have no usable box
+  (empty box and centre columns).
+- **Test set:** boxes are in `output/test/`, made with the train settings unchanged. Do not re-tune
+  anything on test.
 
 ---
 
@@ -135,6 +139,15 @@ and the `cd` line.
 | 2 | `python landmark_estimate.py --splits train val --data ... --anatomy output/anatomy --out output` | JSONs **and** BL `_seg.nii.gz` (for `organ_*`), BL masks | minutes, CPU |
 | 3 | `python box_coverage.py --target 99 --out output` | `output/lesions.csv` only | minutes, CPU |
 | 4 | `python failure_analysis.py --data ... --anatomy ... --out output` | scans, masks, `_seg.nii.gz` | minutes, CPU |
+
+**Test** (done once, 2026-12-09; the scripts refuse test unless asked explicitly):
+
+```bash
+sbatch --array=0-29%1 segment_anatomy.sh --splits test                     # Step 1, about 2 h
+python landmark_estimate.py --splits test --out output/test                # Step 2, own folder
+python box_coverage.py --out output --apply output/test                    # Step 3: train settings, no search
+python failure_analysis.py --split test --out output/test --figures 1      # Step 4
+```
 
 To change the box (another coverage target, other rules), re-run Step 3 only. It needs nothing but
 `output/lesions.csv`, which is in git.

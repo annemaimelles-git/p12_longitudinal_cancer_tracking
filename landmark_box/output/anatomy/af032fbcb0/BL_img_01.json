@@ -1,0 +1,62 @@
+{
+ "patient": "af032fbcb0",
+ "scan": "BL_img_01",
+ "geometry": {
+  "size": [
+   512,
+   512,
+   40
+  ],
+  "spacing": [
+   0.4297,
+   0.4297,
+   4.0002
+  ],
+  "z_range_mm": [
+   -92.6,
+   63.4
+  ],
+  "length_z_mm": 160.0
+ },
+ "seconds": 47.3,
+ "n_present": 3,
+ "n_usable": 3,
+ "structures": {
+  "vertebrae_C1": {
+   "label": 50,
+   "voxels": 520,
+   "volume_ml": 0.38,
+   "centre_mm": [
+    3.32,
+    -186.07,
+    -86.79
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "brain": {
+   "label": 90,
+   "voxels": 1748855,
+   "volume_ml": 1291.64,
+   "centre_mm": [
+    3.34,
+    -223.4,
+    -12.0
+   ],
+   "touches_edge": false,
+   "usable": true
+  },
+  "skull": {
+   "label": 91,
+   "voxels": 852501,
+   "volume_ml": 629.63,
+   "centre_mm": [
+    3.41,
+    -224.52,
+    -7.25
+   ],
+   "touches_edge": false,
+   "usable": true
+  }
+ }
+}

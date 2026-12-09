@@ -7,14 +7,14 @@ being as small as possible.
 
 **Result.**
 
-| | Train (2176 lesions, 227 patients) | Validation (208 lesions, 28 patients) |
-|---|---|---|
-| Lesions inside their box | **99.1%** (20 outside) | **99.0%** (2 outside) |
-| Mean box volume | **1505 cm³** | 1924 cm³ |
-| Fixed box for 99% (half-size 70 mm) | 99.2%, 2744 cm³ | 100%, 2744 cm³ |
+| | Train (2176 lesions, 227 patients) | Validation (208 lesions, 28 patients) | Test (288 lesions, 29 patients) |
+|---|---|---|---|
+| Lesions inside their box | **99.1%** (20 outside) | **99.0%** (2 outside) | **98.3%** (5 outside) |
+| Mean box volume | **1505 cm³** | 1924 cm³ | 1523 cm³ |
+| Fixed box for 99% (half-size 70 mm) | 99.2%, 2744 cm³ | 100%, 2744 cm³ | – |
 
 The adaptive box reaches 99% with **45% less volume** than giving every lesion the same box. The settings were
-chosen on train only and then applied unchanged to validation. Test patients were never used.
+chosen on train only and then applied unchanged to validation and, once at the end, to test.
 
 ---
 
@@ -33,7 +33,7 @@ chosen on train only and then applied unchanged to validation. Test patients wer
 
 ```mermaid
 flowchart TD
-    D["Data: Longitudinal-CT<br/>train 240 / val 30 / test 30 patients<br/>(test never used)"]
+    D["Data: Longitudinal-CT<br/>train 240 / val 30 / test 30 patients<br/>(test only for the final check)"]
 
     subgraph S1["Step 1: Anatomy (TotalSegmentator, pretrained, no training)"]
         A1["Segment every BL and FU scan<br/>task 'total', 117 structures, one A100, Slurm job array"]
@@ -65,6 +65,8 @@ flowchart TD
 
     subgraph S4["Step 4: Check"]
         V1["Chosen settings applied unchanged to VALIDATION"]
+        V2["Final check: the same settings applied unchanged to TEST"]
+        V1 --> V2
     end
 
     subgraph S5["Step 5: Failure analysis (train)"]
@@ -80,7 +82,7 @@ Dashed boxes mark methods that were tried and not used.
 
 ### Step 1: Anatomy (TotalSegmentator)
 - TotalSegmentator (task `total`, pretrained, no training) was run on all 606 BL and FU scans of the
-  train and val patients. That took about 22 hours on one A100, as a Slurm job array of one patient per task;
+  train and val patients, and at the end on the 64 scans of the 30 test patients (about 2 h). That took about 22 hours on one A100, as a Slurm job array of one patient per task;
   the job can be restarted and skips finished scans.
 - For every scan it saves the centre of each structure in **world millimetres**, plus its volume and whether it
   touches the top or bottom slice.
@@ -141,6 +143,13 @@ The chosen settings were applied unchanged to the 30 validation patients: **99.0
 lesions), mean volume 1924 cm³. The two lesions outside are a lung lesion (55 mm off, mostly along z) and a
 merging lymph node.
 
+### Final check on test
+The same settings, applied unchanged to the 30 test patients (2026-12-09): **98.3% inside** (283 of 288
+lesions), mean volume 1523 cm³, median error of the estimate 8.6 mm. All 5 lesions outside are lymph nodes
+of one patient (`bf97f24695`) that merge into one large mass at follow-up. They are 57–82 mm from their
+estimates and had no other lesion within 20 mm at baseline, so rule B did not apply. Without that patient
+every test lesion is inside. Results: `output/test/`, one figure in `output/test/failures/`.
+
 ### Step 5: Failure analysis (train)
 20 train lesions are outside their box. Each gets a likely cause and a figure in `failures/`.
 
@@ -175,7 +184,8 @@ The full list, with archives of the old version, is in `TRIED.md`.
 ## Data rules followed
 - `cog_fu` (the true FU centre) is used only to measure errors; `cog_propagated` only as a reference.
 - Only pretrained models are used, nothing is trained, and LesionLocator itself is unchanged.
-- Settings are chosen on train only. Validation is used once, as a check. Test patients are never loaded.
+- Settings are chosen on train only. Validation is used once, as a check. Test is used once, at the end,
+  with the settings unchanged (`box_coverage.py --apply`, no search).
 
 ## Files and how to run
 
@@ -183,7 +193,8 @@ The full list, with archives of the old version, is in `TRIED.md`.
 |---|---|---|
 | 1 | `segment_anatomy.py` + `segment_anatomy.sh` (Slurm array, GPU) | `anatomy/<patient>/<scan>.json` and `_seg.nii.gz` |
 | 2 | `landmark_estimate.py --splits train val` | `lesions.csv` (one row per lesion) |
-| 3 | `box_coverage.py --target 99` | `box_selection.html` (one page), `box_choice.csv`, `lesions_eval.csv` (box per lesion) |
+| 3 | `box_coverage.py --target 99` | `box_selection.html` (one page), `box_choice.csv`, `lesions_eval.csv` (box corners and centre per lesion) |
+| test | `box_coverage.py --apply <results>/test` (after Steps 1–2 with `--splits test`) | `test/`: `lesions_eval.csv`, `test_coverage.csv`, `failures/` |
 | 4 | `failure_analysis.py` | `failures/`: `failures.csv`, `failure_groups.md`, one figure per failure |
 | – | `show_patients.py --lesions <patient>:<lesion>` | `patient_checks/`: figure for any lesion |
 | – | `lesion_figure.py` | the shared figure layout (Lexend font) |
