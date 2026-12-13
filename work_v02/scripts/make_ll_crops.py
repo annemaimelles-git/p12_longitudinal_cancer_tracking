@@ -52,7 +52,7 @@ def main():
     ap.add_argument("--boxes", default=f"{HOME}/p12_longitudinal_cancer_tracking/landmark_box/output/lesions_eval.csv")
     ap.add_argument("--data", default=os.path.expanduser("~/ML_project/work/data/Longitudinal_CT/inputsTr"))
     ap.add_argument("--mode", choices=["box", "patch"], default="box")
-    ap.add_argument("--splits", nargs="+", default=["val"], choices=["train", "val"])
+    ap.add_argument("--splits", nargs="+", default=["val"], choices=["train", "val", "test"])
     ap.add_argument("--out", default=None, help=f"default: {HOME}/crops_ll/<mode>")
     args = ap.parse_args()
     out = args.out or f"{HOME}/crops_ll/{args.mode}"
